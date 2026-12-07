@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component
 import java.util.concurrent.TimeUnit
 
 @Component
-@Profile("dev")
+//@Profile("dev")
 class InMemoryRateLimitBucketStore : RateLimitBucketStore {
 
     private val buckets = Caffeine.newBuilder()

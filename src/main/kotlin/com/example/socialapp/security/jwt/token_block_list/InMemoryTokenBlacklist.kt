@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap
  * single-instance local development; production uses [RedisTokenBlacklist] for cluster-wide revocation.
  */
 @Component
-@Profile("dev")
+//@Profile("dev")
 class InMemoryTokenBlacklist : TokenBlacklist {
 
     private val revoked = ConcurrentHashMap<String, Instant>()

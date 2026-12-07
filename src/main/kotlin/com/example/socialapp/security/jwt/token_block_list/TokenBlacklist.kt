@@ -1,7 +1,6 @@
 package com.example.socialapp.security.jwt.token_block_list
 
 import org.springframework.context.annotation.Profile
-import org.springframework.data.redis.core.StringRedisTemplate
 import org.springframework.stereotype.Component
 import java.time.Duration
 import java.time.Instant
@@ -39,21 +38,21 @@ interface TokenBlacklist {
  * Replaces the previous MongoDB `revoked_access_tokens` collection: Redis' native per-key TTL is a
  * better fit than a Mongo TTL index.
  */
-@Component
-@Profile("!dev")
-class RedisTokenBlacklist(
-    private val redis: StringRedisTemplate,
-) : TokenBlacklist {
-
-    private companion object {
-        fun key(jti: String) = "blacklist:jti:$jti"
-    }
-
-    override fun revoke(jti: String, expiresAt: Instant) {
-        val ttl = Duration.between(Instant.now(), expiresAt)
-        if (ttl.isZero || ttl.isNegative) return
-        redis.opsForValue().set(key(jti), "1", ttl)
-    }
-
-    override fun isRevoked(jti: String): Boolean = redis.hasKey(key(jti))
-}
+//@Component
+//@Profile("!dev")
+//class RedisTokenBlacklist(
+//    private val redis: StringRedisTemplate,
+//) : TokenBlacklist {
+//
+//    private companion object {
+//        fun key(jti: String) = "blacklist:jti:$jti"
+//    }
+//
+//    override fun revoke(jti: String, expiresAt: Instant) {
+//        val ttl = Duration.between(Instant.now(), expiresAt)
+//        if (ttl.isZero || ttl.isNegative) return
+//        redis.opsForValue().set(key(jti), "1", ttl)
+//    }
+//
+//    override fun isRevoked(jti: String): Boolean = redis.hasKey(key(jti))
+//}

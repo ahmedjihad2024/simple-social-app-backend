@@ -67,10 +67,10 @@ dependencies {
     // expressive every/verify DSL). Used for fast, isolated service unit tests.
     testImplementation("io.mockk:mockk:1.13.13")
 
-    // Embedded Redis — boots a real redis-server on an ephemeral port for @SpringBootTest, so the
-    // context (bucket4j proxy manager + pub/sub listener) loads without a running Redis or Docker.
-    // Same philosophy as the embedded Mongo above.
-    testImplementation("com.github.codemonstur:embedded-redis:1.4.3")
+//    // Embedded Redis — boots a real redis-server on an ephemeral port for @SpringBootTest, so the
+//    // context (bucket4j proxy manager + pub/sub listener) loads without a running Redis or Docker.
+//    // Same philosophy as the embedded Mongo above.
+//    testImplementation("com.github.codemonstur:embedded-redis:1.4.3")
 
     // JUnit Platform launcher required at test runtime by newer Gradle/Surefire versions.
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -90,14 +90,14 @@ dependencies {
     // Spring Boot Actuator — exposes production-ready endpoints (health, info, metrics).
     implementation("org.springframework.boot:spring-boot-starter-actuator")
 
-    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+//    implementation("org.springframework.boot:spring-boot-starter-data-redis")
 
     // Bucket4j core — token-bucket rate limiting library (used by RateLimitFilter).
     implementation("com.bucket4j:bucket4j-core:8.10.1")
 
-    // Bucket4j Redis (Lettuce) — distributed bucket store so every replica enforces one shared limit
-    // instead of N independent ones. Replaces the old in-memory Caffeine bucket map.
-    implementation("com.bucket4j:bucket4j-redis:8.10.1")
+//    // Bucket4j Redis (Lettuce) — distributed bucket store so every replica enforces one shared limit
+//    // instead of N independent ones. Replaces the old in-memory Caffeine bucket map.
+//    implementation("com.bucket4j:bucket4j-redis:8.10.1")
 
     // Springdoc OpenAPI — auto-generates an OpenAPI 3 spec from controllers and serves Swagger UI.
     // Exposes /v3/api-docs (JSON spec, importable into Postman) and /swagger-ui.html.
