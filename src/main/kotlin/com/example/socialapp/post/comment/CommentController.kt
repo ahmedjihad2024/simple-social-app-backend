@@ -1,5 +1,6 @@
 package com.example.socialapp.post.comment
 
+import org.springframework.web.bind.annotation.DeleteMapping
 import com.example.socialapp.common.dto.ApiResponse
 import com.example.socialapp.post.comment.dto.CommentCreateRequest
 import com.example.socialapp.post.comment.dto.CommentResponse
@@ -71,5 +72,19 @@ class CommentController(
             commentId = commentId,
             accountId = currentUserId,
             request = body,
+        )
+
+    @DeleteMapping("/{commentId}")
+    @PreAuthorize("hasRole('USER')")
+    @Operation(summary = "Delete your own comment (its replies are deleted with it)")
+    fun deleteComment(
+        @PathVariable postId: String,
+        @PathVariable commentId: String,
+        @AuthenticationPrincipal currentUserId: String,
+    ): ApiResponse<Unit> =
+        commentService.deleteComment(
+            postId = postId,
+            commentId = commentId,
+            accountId = currentUserId,
         )
 }

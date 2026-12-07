@@ -16,4 +16,11 @@ data class ShareLinkProperties(
     val appScheme: String = "",
     val appStoreUrl: String = "",
     val playStoreUrl: String = "",
+    /** Numeric Apple App Store ID, e.g. `1234567890`. */
+    val iosAppStoreId: String = "",
+    /** Public base URL used to resolve relative preview image URLs. */
+    val baseUrl: String = "",
+    /** App branding and fallback preview copy. */
+    val appName: String = "SocialApp",
+    val defaultDescription: String = "Open this link in the app.",
 )

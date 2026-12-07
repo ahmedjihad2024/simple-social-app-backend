@@ -123,4 +123,21 @@ class CommentService(
 
         return ApiResponse.ok(updated.toResponse())
     }
+
+    @Transactional
+    fun deleteComment(postId: String, commentId: String, accountId: String): ApiResponse<Unit> {
+        val commentUuid = commentId.toUuid()
+        val deleted = commentRepository.deleteOwned(
+            commentId = commentUuid,
+            postId = postId.toUuid(),
+            accountId = accountId.toUuid(),
+        )
+        if (deleted == 0) {
+            if (commentRepository.existsById(commentUuid)) {
+                throw ApiException.Forbidden("error.comment.cannot_modify")
+            }
+            throw ApiException.NotFound("error.comment.not_found")
+        }
+        return ApiResponse.ok(Unit)
+    }
 }

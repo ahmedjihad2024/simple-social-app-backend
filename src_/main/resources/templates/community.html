@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf9f6">
+  <title th:text="|${screen} · SocialApp|">SocialApp</title>
+  <link rel="stylesheet" th:href="@{/css/feed.css(v=4)}">
+  <script th:src="@{/js/community.js(v=2)}" defer></script>
+</head>
+<body th:attr="data-screen=${screen}, data-post-id=${postId}">
+<header class="topbar">
+  <a class="brand" href="/" aria-label="SocialApp home"><span class="brand-mark">s</span><span>socialapp</span></a>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input type="search" placeholder="Search posts" aria-label="Search posts" disabled></label>
+  <div class="top-actions"><a class="profile-chip" href="/profile"><span class="avatar" id="nav-avatar">S</span><span id="nav-name">You</span></a><button class="signout" id="sign-out" type="button">Sign out</button></div>
+</header>
+<main class="page-grid">
+  <aside class="left-rail"><nav class="main-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/notifications">Notifications</a><a href="/profile">Profile</a><a href="/settings">Settings</a></nav></aside>
+  <section class="feed-column community-column"><div class="feed-heading"><div><p class="eyebrow">SOCIALAPP</p><h1 id="screen-title">Loading…</h1></div><a class="icon-button back-home" href="/" aria-label="Back to home">←</a></div>
+    <div id="screen-state" class="feed-state" role="status" aria-live="polite">Loading…</div>
+    <section id="profile-content" class="community-panel" hidden></section>
+    <section id="notifications-content" class="community-panel notification-list" hidden></section>
+    <section id="settings-content" class="community-panel settings-panel" hidden></section>
+    <section id="post-content" class="community-panel post-detail" hidden></section>
+  </section>
+  <aside class="right-rail"><section class="suggestions"><h2>Good to have you here</h2><p>Share the moments, ideas, and little wins that make your day yours.</p><a href="/">Back to your feed <span>→</span></a></section><footer class="footer-links"><a href="/profile">Profile</a><a href="/settings">Settings</a><span>© SocialApp</span></footer></aside>
+</main>
+<nav class="mobile-nav" aria-label="Mobile navigation"><a href="/" aria-label="Home">⌂</a><a href="/notifications" aria-label="Notifications">Notifications</a><a href="/profile" aria-label="Profile">Profile</a></nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

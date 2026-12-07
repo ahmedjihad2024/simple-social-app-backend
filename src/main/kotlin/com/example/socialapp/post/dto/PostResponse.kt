@@ -27,6 +27,9 @@ data class ReactionsResponse(
 
     @field:Schema(description = "Number of ANGRY reactions", example = "2")
     val angry: Long = 0,
+
+    @field:Schema(description = "Number of FUCK reactions", example = "1")
+    val fuck: Long = 0,
 )
 
 @Schema(description = "Post author details")

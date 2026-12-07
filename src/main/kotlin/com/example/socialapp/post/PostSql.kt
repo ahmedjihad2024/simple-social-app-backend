@@ -20,7 +20,8 @@ object PostSql {
                COUNT(*) FILTER (WHERE l.type = 'HAHA')  AS haha_count,
                COUNT(*) FILTER (WHERE l.type = 'WOW')   AS wow_count,
                COUNT(*) FILTER (WHERE l.type = 'SAD')   AS sad_count,
-               COUNT(*) FILTER (WHERE l.type = 'ANGRY') AS angry_count
+               COUNT(*) FILTER (WHERE l.type = 'ANGRY') AS angry_count,
+               COUNT(*) FILTER (WHERE l.type = 'FUCK')  AS fuck_count
         FROM posts_likes l
         WHERE l.post_id = p.id
     ) rc ON TRUE
@@ -33,7 +34,8 @@ object PostSql {
         rc.haha_count  AS "hahaCount",
         rc.wow_count   AS "wowCount",
         rc.sad_count   AS "sadCount",
-        rc.angry_count AS "angryCount"
+        rc.angry_count AS "angryCount",
+        rc.fuck_count  AS "fuckCount"
     """
 
     /** For a brand-new post (createPost): no reactions yet, so no join needed. */
@@ -43,6 +45,7 @@ object PostSql {
         CAST(0 AS bigint) AS "hahaCount",
         CAST(0 AS bigint) AS "wowCount",
         CAST(0 AS bigint) AS "sadCount",
-        CAST(0 AS bigint) AS "angryCount"
+        CAST(0 AS bigint) AS "angryCount",
+        CAST(0 AS bigint) AS "fuckCount"
     """
 }

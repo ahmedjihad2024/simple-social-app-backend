@@ -1,5 +1,6 @@
 package com.example.socialapp.post
 
+import org.springframework.web.bind.annotation.DeleteMapping
 import com.example.socialapp.common.dto.ApiResponse
 import com.example.socialapp.post.dto.PostCreateRequest
 import com.example.socialapp.post.dto.PostResponse
@@ -81,5 +82,11 @@ class PostController(
             title = body.title,
             body = body.body,
         )
-}
 
+    @DeleteMapping("/{id}")
+    fun deletePost(
+        @PathVariable id: String,
+        @AuthenticationPrincipal currentUserId: String,
+    ): ApiResponse<Unit> =
+        postService.deletePost(postId = id, accountId = currentUserId)
+}

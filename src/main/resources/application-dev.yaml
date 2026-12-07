@@ -16,8 +16,9 @@ logging:
   level:
     root: INFO
     com.example.socialapp: DEBUG
-    org.springframework.web: DEBUG
-    org.springframework.security: DEBUG
+    # MVC DEBUG logging can include parsed request bodies, including credentials.
+    org.springframework.web: INFO
+    org.springframework.security: INFO
     org.springframework.cache: TRACE
 
 app:

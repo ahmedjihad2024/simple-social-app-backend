@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6"><title>Home · SocialApp</title>
+  <link rel="stylesheet" th:href="@{/css/feed.css(v=7)}">
+  <script th:src="@{/js/feed.js(v=8)}" defer></script>
+  <script th:src="@{/js/extras.js(v=1)}" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="SocialApp home"><span class="brand-mark">s</span><span>socialapp</span></a>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="feed-search" type="search" placeholder="Search posts" aria-label="Search posts"></label>
+  <div class="top-actions"><a class="profile-chip" href="/profile" aria-label="Your profile"><span class="avatar" id="nav-avatar">S</span><span id="nav-name">You</span></a><a class="quiet-link" href="/notifications">Notifications</a><a class="quiet-link" href="/settings">Settings</a><button class="signout" id="sign-out" type="button">Sign out</button></div>
+</header>
+<main class="page-grid">
+  <aside class="left-rail"><nav class="main-nav" aria-label="Main navigation"><a class="selected" href="/"><span class="nav-icon home-icon"></span>Home</a><button id="create-shortcut" type="button"><span class="nav-icon create-icon"></span>Create</button><a href="/notifications">Notifications</a><a href="/profile">Profile</a><a href="/settings">Settings</a></nav><div class="rail-profile"><span class="avatar" id="rail-avatar">S</span><span><strong id="rail-name">Your profile</strong><small>Personal space</small></span></div></aside>
+  <section class="feed-column" id="feed" aria-label="Community feed">
+    <section class="composer"><span class="avatar" id="composer-avatar">Y</span><button id="composer-open" class="composer-input" type="button">Share a moment with your people…</button><button id="compose-button" class="compose-button" type="button" aria-label="Create post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></section>
+    <div class="feed-heading"><div><p class="eyebrow">YOUR COMMUNITY</p><h1>Home</h1></div><button id="refresh-feed" class="icon-button" type="button" aria-label="Refresh feed" title="Refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.7-2L20 12M4 12l2.7 5a7 7 0 0 0 11.7-2"/></svg></button></div>
+    <div id="feed-state" class="feed-state" role="status" aria-live="polite">Loading posts…</div>
+    <div id="posts" class="posts"></div>
+    <div id="feed-sentinel" class="feed-sentinel" aria-hidden="true"></div>
+    <button id="load-more" class="load-more" type="button" hidden>Load more</button>
+  </section>
+  <aside class="right-rail"><section class="profile-summary"><span class="avatar avatar-large" id="summary-avatar">Y</span><div><strong id="summary-name">Your profile</strong><small>Welcome back</small></div></section><section class="suggestions"><div class="suggestions-heading"><h2>About SocialApp</h2></div><p>Good conversations start with small moments. Share something you care about and see what your people are up to.</p><button id="right-create" type="button">Write your first post <span>→</span></button></section><footer class="footer-links"><a href="#">About</a><a href="#">Community</a><a href="#">Privacy</a><span>© <span id="year"></span> SocialApp</span></footer></aside>
+</main>
+<nav class="mobile-nav" aria-label="Mobile navigation"><a class="active" href="/" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a><button id="mobile-search" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button><button id="mobile-create" type="button" aria-label="Create post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><a href="/notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></a><button id="mobile-profile" type="button" aria-label="Profile"><span class="avatar" id="mobile-avatar">Y</span></button></nav>
+
+<dialog id="create-dialog" class="dialog"><form id="create-form" class="dialog-form" novalidate><div class="dialog-heading"><div><p class="eyebrow">SHARE A MOMENT</p><h2>Create post</h2></div><button class="close-dialog" type="button" aria-label="Close dialog">×</button></div><label for="post-title">Title</label><input id="post-title" name="title" minlength="3" maxlength="255" required><label for="post-body">Your post</label><textarea id="post-body" name="body" rows="5" maxlength="10000" required></textarea><label for="post-images">Photos <span class="optional">Up to 10</span></label><input id="post-images" name="images" type="file" accept="image/*" multiple><p id="create-error" class="inline-error" role="alert" hidden></p><button class="primary-button" type="submit">Share post</button></form></dialog>
+<dialog id="edit-dialog" class="dialog"><form id="edit-form" class="dialog-form" novalidate><div class="dialog-heading"><div><p class="eyebrow">YOUR POST</p><h2>Edit post</h2></div><button class="close-dialog" type="button" aria-label="Close dialog">×</button></div><label for="edit-title">Title</label><input id="edit-title" name="title" minlength="3" maxlength="255" required><label for="edit-body">Your post</label><textarea id="edit-body" name="body" rows="6" maxlength="10000" required></textarea><p id="edit-error" class="inline-error" role="alert" hidden></p><button class="primary-button" type="submit">Save changes</button></form></dialog>
+<dialog id="confirm-dialog" class="dialog confirm-dialog"><div class="dialog-form"><h2>Delete?</h2><p class="confirm-message muted-copy"></p><div class="confirm-actions"><button type="button" class="secondary-button cancel-button">Cancel</button><button type="button" class="danger-button">Delete</button></div></div></dialog>
+<dialog id="reactions-dialog" class="dialog reactions-dialog"><div class="dialog-form"><div class="dialog-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Reactions</h2></div><button class="close-dialog" type="button" aria-label="Close dialog">×</button></div><div id="reaction-tabs" class="reaction-tabs" role="tablist" aria-label="Filter reactions"></div><div id="reaction-people" class="reaction-people" role="tabpanel"></div><button id="reaction-more" class="load-more" type="button" hidden>Load more</button></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

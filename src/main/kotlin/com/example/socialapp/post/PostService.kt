@@ -1,5 +1,7 @@
 package com.example.socialapp.post
 
+import org.springframework.transaction.support.TransactionSynchronizationManager
+import org.springframework.transaction.support.TransactionSynchronization
 import com.example.socialapp.common.dto.ApiResponse
 import com.example.socialapp.common.exception.ApiException
 import com.example.socialapp.common.extentions.toUuid
@@ -118,5 +120,26 @@ class PostService(
 
         return ApiResponse.ok(updated.toResponse())
     }
-}
 
+    @Transactional
+    fun deletePost(postId: String, accountId: String): ApiResponse<Unit> {
+        val postUuid = postId.toUuid()
+        val accountUuid = accountId.toUuid()
+
+        val ownerId = postRepository.findOwnerId(postUuid)
+            ?: throw ApiException.NotFound("error.post.not_found")
+        if (ownerId != accountUuid) throw ApiException.Forbidden("error.post.cannot_modify")
+
+        val files = postRepository.findImageUrls(postUuid)
+        postRepository.deleteNotificationsOfPost(postUuid)
+        postRepository.deleteOwned(postUuid, accountUuid)
+
+        // Remove the image files only once the database delete has really been committed.
+        TransactionSynchronizationManager.registerSynchronization(object : TransactionSynchronization {
+            override fun afterCommit() {
+                files.forEach { runCatching { storageService.delete(FileCategory.IMAGES, it) } }
+            }
+        })
+        return ApiResponse.ok(Unit)
+    }
+}

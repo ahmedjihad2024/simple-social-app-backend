@@ -64,6 +64,18 @@ class SecurityConfig(
                         // Public auth endpoints
                         "/api/auth/**",
                         "/api/user/auth/**",
+                        "/login",
+                        "/register",
+                        "/forgot-password",
+                        "/",
+                        "/post/**",
+                        "/posts/**",
+                        "/profile",
+                        "/notifications",
+                        "/settings",
+                        "/auth/**",
+                        "/css/**",
+                        "/js/**",
 
                         // Public media (avatars, etc.)
                         "/media/**",

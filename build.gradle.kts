@@ -24,6 +24,7 @@ repositories {
 dependencies {
     // Builds REST APIs over Spring MVC with embedded Tomcat, Jackson JSON, and servlet support.
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
 
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     runtimeOnly("org.postgresql:postgresql")

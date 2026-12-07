@@ -6,6 +6,7 @@ import com.example.socialapp.post.reaction.Reaction
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
 import org.springframework.data.jpa.repository.JpaRepository
+import org.springframework.data.jpa.repository.Modifying
 import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
 import java.time.Instant
@@ -172,6 +173,22 @@ interface PostRepository : JpaRepository<Post, UUID> {
         @Param("body") body: String?,
     ): PostDetailsProjection?
 
+    @Query("SELECT i.url FROM posts_images i WHERE i.post_id = :postId ORDER BY i.position", nativeQuery = true)
+    fun findImageUrls(@Param("postId") postId: UUID): List<String>
+
+    /** Removes notifications that point at the post or at any of its comments (they have no FK). */
+    @Modifying
+    @Query(
+        "DELETE FROM notifications WHERE target_id = :postId OR target_id IN (SELECT id FROM posts_comments WHERE post_id = :postId)",
+        nativeQuery = true,
+    )
+    fun deleteNotificationsOfPost(@Param("postId") postId: UUID): Int
+
+    /** Comments, replies, reactions and image rows go with the post through ON DELETE CASCADE. */
+    @Modifying
+    @Query("DELETE FROM posts WHERE id = :postId AND account_id = :accountId", nativeQuery = true)
+    fun deleteOwned(@Param("postId") postId: UUID, @Param("accountId") accountId: UUID): Int
+
     @Query("select p.account.id from Post p where p.id = :id")
     fun findOwnerId(@Param("id") id: UUID): UUID?
 }
@@ -189,6 +206,7 @@ interface PostDetailsProjection {
     val wowCount: Long
     val sadCount: Long
     val angryCount: Long
+    val fuckCount: Long
     val likedByMe: Boolean
     val myReaction: Reaction?
     val createdAt: Instant

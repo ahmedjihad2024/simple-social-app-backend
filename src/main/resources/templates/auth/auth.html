@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <title th:text="${mode == 'register' ? 'Create your account · SocialApp' : mode == 'recovery' ? 'Reset password · SocialApp' : 'Welcome back · SocialApp'}">SocialApp · Account</title>
+  <link rel="stylesheet" th:href="@{/css/auth.css(v=2)}">
+  <script th:src="@{/js/auth.js}" defer></script>
+  <script th:src="@{/js/extras.js(v=1)}" defer></script>
+</head>
+<body th:attr="data-mode=${mode}, data-identifier-kind=${identifierKind}, data-next=${next}">
+<main class="auth-shell">
+  <section class="story" aria-label="SocialApp introduction">
+    <a class="wordmark" href="/login" aria-label="SocialApp home"><span class="mark">s</span>socialapp</a>
+    <div class="story-copy">
+      <p class="overline">A little closer, every day.</p>
+      <h1>Good things<br>happen <em>together.</em></h1>
+      <p class="story-text">Find your people. Share the moments that matter. Pick up right where you left off.</p>
+    </div>
+    <div class="story-foot"><span class="pulse"></span> Your people are here.</div>
+    <div class="orb orb-one" aria-hidden="true"></div><div class="orb orb-two" aria-hidden="true"></div>
+  </section>
+
+  <section class="form-side">
+    <div class="mobile-brand"><span class="mark">s</span> socialapp</div>
+    <div class="auth-card">
+      <div class="view" id="login-view">
+        <p class="eyebrow">YOUR SPACE, YOUR PEOPLE</p>
+        <h2>Welcome back</h2>
+        <p class="subheading">Sign in to catch up with your community.</p>
+        <form id="login-form" novalidate>
+          <label for="login-identifier" class="field-label" data-identifier-label>Email address</label>
+          <input id="login-identifier" name="identifier" autocomplete="username" required>
+          <label for="login-password" class="field-label">Password</label>
+          <div class="password-wrap"><input id="login-password" name="password" type="password" autocomplete="current-password" required><button class="reveal" type="button" data-toggle-password="login-password" aria-label="Show password">Show</button></div>
+          <div class="form-meta"><span></span><a href="/forgot-password">Forgot password?</a></div>
+          <button class="submit" type="submit"><span>Sign in</span><span class="arrow">→</span></button>
+        </form>
+        <p class="switch-line">New around here? <a href="/register">Create an account</a></p>
+      </div>
+
+      <div class="view" id="register-view" hidden>
+        <p class="eyebrow">MAKE ROOM FOR MORE</p>
+        <h2>Join your people</h2>
+        <p class="subheading">A few details and you’re in.</p>
+        <form id="register-form" novalidate>
+          <div class="name-row"><div><label class="field-label" for="first-name">First name</label><input id="first-name" name="firstName" autocomplete="given-name" minlength="2" maxlength="25" required></div><div><label class="field-label" for="last-name">Last name</label><input id="last-name" name="lastName" autocomplete="family-name" minlength="2" maxlength="25" required></div></div>
+          <label for="register-identifier" class="field-label" data-identifier-label>Email address</label>
+          <input id="register-identifier" name="identifier" autocomplete="email" required>
+          <label for="register-password" class="field-label">Create password</label>
+          <div class="password-wrap"><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="100" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,100}" required><button class="reveal" type="button" data-toggle-password="register-password" aria-label="Show password">Show</button></div>
+          <p class="hint">8+ characters, with uppercase, lowercase, a number and a symbol.</p>
+          <button class="submit" type="submit"><span>Create account</span><span class="arrow">→</span></button>
+        </form>
+        <p class="switch-line">Already a member? <a href="/login">Sign in</a></p>
+      </div>
+
+      <div class="view" id="verify-view" hidden>
+        <button class="back-link" type="button" data-show-view="register">← Back</button>
+        <p class="eyebrow">ONE QUICK CHECK</p>
+        <h2>Check your inbox</h2>
+        <p class="subheading">Enter the 6-digit code we sent to <strong id="verify-destination"></strong>.</p>
+        <form id="verify-form" novalidate>
+          <label for="verify-code" class="field-label">Verification code</label>
+          <input id="verify-code" name="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <button class="submit" type="submit"><span>Verify and continue</span><span class="arrow">→</span></button>
+        </form>
+        <p class="switch-line">Didn't get a code? <button class="text-button" id="resend-code" type="button">Send it again</button></p>
+      </div>
+
+      <div class="view" id="recovery-view" hidden>
+        <button class="back-link" type="button" data-show-view="login">← Back to sign in</button>
+        <p class="eyebrow">IT HAPPENS</p>
+        <h2 id="recovery-heading">Reset your password</h2>
+        <p class="subheading" id="recovery-copy">Enter your email and we’ll send you a reset code.</p>
+        <form id="recovery-request-form" novalidate>
+          <label for="recovery-identifier" class="field-label" data-identifier-label>Email address</label>
+          <input id="recovery-identifier" name="identifier" autocomplete="email" required>
+          <button class="submit" type="submit"><span>Send reset code</span><span class="arrow">→</span></button>
+        </form>
+        <form id="recovery-verify-form" hidden novalidate>
+          <label for="recovery-code" class="field-label">6-digit reset code</label>
+          <input id="recovery-code" name="code" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+          <button class="submit" type="submit"><span>Continue</span><span class="arrow">→</span></button>
+        </form>
+        <form id="recovery-confirm-form" hidden novalidate>
+          <label for="new-password" class="field-label">New password</label>
+          <div class="password-wrap"><input id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="100" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,100}" required><button class="reveal" type="button" data-toggle-password="new-password" aria-label="Show password">Show</button></div>
+          <p class="hint">8+ characters, with uppercase, lowercase, a number and a symbol.</p>
+          <button class="submit" type="submit"><span>Save new password</span><span class="arrow">→</span></button>
+        </form>
+      </div>
+
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+      <p class="legal">By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</p>
+    </div>
+    <footer class="form-footer">© <span id="year"></span> SocialApp</footer>
+  </section>
+</main>
+</body>
+</html>

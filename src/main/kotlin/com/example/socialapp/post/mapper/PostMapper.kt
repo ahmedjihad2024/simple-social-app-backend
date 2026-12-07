@@ -14,7 +14,7 @@ import com.example.socialapp.post.reaction.Reaction
 import com.example.socialapp.post.reaction.dto.ReactResponse
 
 fun PostDetailsProjection.toResponse(): PostResponse {
-    val total = likeCount + loveCount + hahaCount + wowCount + sadCount + angryCount
+    val total = likeCount + loveCount + hahaCount + wowCount + sadCount + angryCount + fuckCount
     return PostResponse(
         id = id,
         account = PostAccountResponse(
@@ -34,6 +34,7 @@ fun PostDetailsProjection.toResponse(): PostResponse {
             wow = wowCount,
             sad = sadCount,
             angry = angryCount,
+            fuck = fuckCount,
         ),
         likedByMe = likedByMe,
         myReaction = myReaction,
@@ -69,7 +70,7 @@ fun Post.toResponse(
     )
 
 fun ReactBreakdownProjection.toResponse(): ReactResponse {
-    val total = likeCount + loveCount + hahaCount + wowCount + sadCount + angryCount
+    val total = likeCount + loveCount + hahaCount + wowCount + sadCount + angryCount + fuckCount
     return ReactResponse(
         reactions = ReactionsResponse(
             total = total,
@@ -79,6 +80,7 @@ fun ReactBreakdownProjection.toResponse(): ReactResponse {
             wow = wowCount,
             sad = sadCount,
             angry = angryCount,
+            fuck = fuckCount,
         ),
         likedByMe = likedByMe,
         myReaction = myReaction,
