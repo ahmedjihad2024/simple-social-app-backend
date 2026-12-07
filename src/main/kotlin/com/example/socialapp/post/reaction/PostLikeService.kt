@@ -8,6 +8,8 @@ import com.example.socialapp.post.dto.ReactionsResponse
 import com.example.socialapp.post.reaction.dto.ReactRequest
 import com.example.socialapp.post.reaction.dto.ReactResponse
 import com.example.socialapp.post.mapper.toResponse
+import com.example.socialapp.post.reaction.event.PostReactedEvent
+import org.springframework.context.ApplicationEventPublisher
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
@@ -15,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional
 class PostLikeService(
     private val postLikeRepository: PostLikeRepository,
     private val postRepository: PostRepository,
+    private val eventPublisher: ApplicationEventPublisher,
 ) {
 
     @Transactional
@@ -37,6 +40,8 @@ class PostLikeService(
         )
 
         val breakdown = postLikeRepository.getReactions(postId = postUuid, viewerId = accountUuid)
+
+        eventPublisher.publishEvent(PostReactedEvent(postId = postUuid, actorId = accountUuid))
 
         return ApiResponse.ok(breakdown.toResponse())
     }

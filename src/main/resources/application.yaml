@@ -1,6 +1,6 @@
 spring:
   application:
-    name: SocialApp
+    name: Social-App
 
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}

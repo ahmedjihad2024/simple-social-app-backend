@@ -7,7 +7,9 @@ import com.example.socialapp.post.PostRepository
 import com.example.socialapp.post.comment.dto.CommentCreateRequest
 import com.example.socialapp.post.comment.dto.CommentResponse
 import com.example.socialapp.post.comment.dto.CommentUpdateRequest
+import com.example.socialapp.post.comment.event.CommentCreatedEvent
 import com.example.socialapp.post.comment.mapper.toResponse
+import org.springframework.context.ApplicationEventPublisher
 import org.springframework.data.domain.Pageable
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -16,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional
 class CommentService(
     private val commentRepository: CommentRepository,
     private val postRepository: PostRepository,
+    private val eventPublisher: ApplicationEventPublisher,
 ) {
 
     @Transactional
@@ -49,6 +52,11 @@ class CommentService(
             postId = postUuid,
             parentId = parentUuid,
             comment = request.comment.trim(),
+        )
+
+        // 4. Publish the event here
+        eventPublisher.publishEvent(
+            CommentCreatedEvent(commentId = created.id, actorId = accountUuid)
         )
 
         return ApiResponse.ok(created.toResponse())

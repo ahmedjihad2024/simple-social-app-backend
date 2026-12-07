@@ -10,6 +10,7 @@ import org.springframework.data.jpa.repository.Query
 import org.springframework.data.repository.query.Param
 import java.time.Instant
 import java.util.UUID
+
 interface PostRepository : JpaRepository<Post, UUID> {
 
     @Query(
@@ -170,6 +171,9 @@ interface PostRepository : JpaRepository<Post, UUID> {
         @Param("title") title: String?,
         @Param("body") body: String?,
     ): PostDetailsProjection?
+
+    @Query("select p.account.id from Post p where p.id = :id")
+    fun findOwnerId(@Param("id") id: UUID): UUID?
 }
 
 interface PostDetailsProjection {

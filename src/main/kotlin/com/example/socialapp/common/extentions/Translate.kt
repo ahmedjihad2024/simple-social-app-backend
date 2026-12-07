@@ -30,5 +30,7 @@ class TranslationContext(messageSource: MessageSource) {
 
 fun String.tr(): String = TranslationContext.resolve(this, LocaleContextHolder.getLocale(), emptyArray())
 
+fun String.tr(vararg args: Any): String = TranslationContext.resolve(this, LocaleContextHolder.getLocale(), args)
+
 /** Resolves in an explicit locale — for text stored in every language at once, like notifications. */
 fun String.tr(locale: Locale, vararg args: Any): String = TranslationContext.resolve(this, locale, args)
