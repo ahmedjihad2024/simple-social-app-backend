@@ -56,6 +56,9 @@ springdoc:
     path: /api-docs
 
 app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+
   auth:
     # Switch between email and phone sign-in: email | phone
     identifier: ${AUTH_IDENTIFIER:email}

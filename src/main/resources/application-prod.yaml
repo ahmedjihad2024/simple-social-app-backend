@@ -110,9 +110,6 @@ app:
   sms:
     backend: ${APP_SMS_BACKEND:provider}
 
-  cors:
-    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
-
   storage:
     backend: ${STORAGE_BACKEND:s3}
 
